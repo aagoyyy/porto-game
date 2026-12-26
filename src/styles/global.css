@@ -1,0 +1,211 @@
+@import "./reset.css";
+@import "./select.css";
+@import "./world.css";
+
+:root {
+  --ink: #150c36;
+  --base: #2a1b5e;
+  --raised: #3d2b80;
+  --yellow: #ffe15a;
+  --pink: #ff4f7b;
+  --mint: #8ef0c4;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  color: #fff;
+  background: var(--base);
+  font-family: "Jersey 10", "Courier New", monospace;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+button {
+  color: inherit;
+  background: none;
+}
+
+small {
+  font-size: 0.85em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--mint);
+  outline-offset: 4px;
+}
+
+/* A chunky button that sinks when pressed */
+.key {
+  display: inline-block;
+  padding: 12px 28px 14px;
+  background: #6a48dc;
+  box-shadow: 0 7px 0 var(--ink);
+  font-size: 32px;
+  line-height: 1;
+  text-align: center;
+}
+
+.key.is-pink {
+  color: var(--ink);
+  background: #ff7396;
+}
+
+.key:hover {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.key:active {
+  box-shadow: 0 2px 0 var(--ink);
+  transform: translateY(5px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The character: four frames in one strip */
+.hero {
+  --unit: 6px;
+  display: block;
+  width: calc(var(--unit) * 16);
+  height: calc(var(--unit) * 20);
+  background-size: calc(var(--unit) * 64) 100%;
+  image-rendering: pixelated;
+}
+
+.hero[data-pose="1"] {
+  background-position-x: calc(var(--unit) * -16);
+}
+
+.hero[data-pose="2"] {
+  background-position-x: calc(var(--unit) * -32);
+}
+
+.hero[data-pose="3"] {
+  background-position-x: calc(var(--unit) * -48);
+}
+
+.hero.is-idle {
+  animation: bob 0.9s steps(2) infinite;
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+/* CHANGING PLACE */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+
+.wipe i {
+  margin: -1px;
+  background: var(--ink);
+  animation: appear 1ms both;
+}
+
+.wipe.is-open i {
+  animation-name: vanish;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+/* VIDEO */
+.player {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 20px;
+  color: #fff;
+  background: rgb(21 12 54 / 0.94);
+  border: 0;
+}
+
+.player[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.player > div {
+  max-width: 100%;
+  background: #000;
+  border: 8px solid var(--yellow);
+  animation: power 0.45s steps(9);
+}
+
+@keyframes power {
+  0% {
+    transform: scale(0.02, 0.01);
+  }
+
+  45% {
+    transform: scale(1, 0.02);
+  }
+}
+
+.player video {
+  max-width: calc(100vw - 56px);
+  height: 78dvh;
+  max-height: 78dvh;
+}
+
+.player iframe {
+  display: block;
+  width: min(88vw, 135dvh);
+  height: 76dvh;
+  border: 0;
+}
+
+.player div > .key {
+  margin: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

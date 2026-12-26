@@ -1,0 +1,515 @@
+.theme-city {
+  --sky: #ffb08a;
+  --ground-ink: #43204a;
+}
+
+.theme-neon {
+  --sky: #1c1150;
+  --ground-ink: #fff;
+}
+
+.theme-meadow {
+  --sky: #8fdcff;
+  --ground-ink: #14402a;
+}
+
+.theme-desert {
+  --sky: #ffd36b;
+  --ground-ink: #5a2c10;
+}
+
+.theme-snow {
+  --sky: #bfd6ff;
+  --ground-ink: #1f2f66;
+}
+
+.theme-night {
+  --sky: #2a1b5e;
+  --ground-ink: #fff;
+}
+
+.world {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.level {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+.zone {
+  position: absolute;
+  top: 0;
+  height: 900px;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--ground-ink);
+  background: var(--sky);
+}
+
+.layer {
+  position: absolute;
+  z-index: -3;
+  bottom: 180px;
+  left: -1300px;
+  width: calc(100% + 3900px);
+  height: 480px;
+  background-repeat: repeat-x;
+  image-rendering: pixelated;
+}
+
+.layer.is-sky {
+  bottom: auto;
+  top: 70px;
+}
+
+/* The border between two worlds */
+.zone::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 12px;
+  background: var(--ink);
+}
+
+.soil {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  image-rendering: pixelated;
+}
+
+/* SIGNS */
+.board,
+.step {
+  position: absolute;
+  bottom: 300px;
+  left: 90px;
+  width: 440px;
+  padding: 22px 26px 26px;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 0 0 7px var(--yellow);
+}
+
+.board::after,
+.step::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 7px);
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 109px;
+  background: var(--ink);
+}
+
+.board b {
+  color: var(--yellow);
+  font-weight: 400;
+}
+
+.board h2 {
+  margin: 4px 0 12px;
+  font-size: 78px;
+}
+
+.board p {
+  font-size: 30px;
+}
+
+.step {
+  width: 400px;
+}
+
+.step b {
+  position: absolute;
+  top: -34px;
+  left: 20px;
+  padding: 2px 16px 4px;
+  color: var(--ink);
+  background: var(--yellow);
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.step h3 {
+  margin: 14px 0 10px;
+  font-size: 48px;
+}
+
+.step p,
+.closed {
+  font-size: 27px;
+}
+
+.closed {
+  position: absolute;
+  bottom: 300px;
+  left: 640px;
+  width: 340px;
+  font-size: 40px;
+}
+
+/* SCREENS */
+.screen {
+  position: absolute;
+  background: var(--ink);
+  box-shadow: 0 0 0 9px var(--ink);
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: var(--pole);
+  background: var(--ink);
+}
+
+.screen-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.screen-glass > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62) saturate(0.6);
+}
+
+/* Scan lines while it is asleep */
+.screen-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 4px, rgb(21 12 54 / 0.4) 4px 8px);
+}
+
+.screen:is(.is-near, :hover, :focus-visible) {
+  z-index: 1;
+  outline: none;
+  box-shadow: 0 0 0 9px var(--yellow), 0 0 60px 14px rgb(255 225 90 / 0.55);
+}
+
+.screen:is(.is-near, :hover, :focus-visible) .screen-glass > * {
+  filter: none;
+}
+
+.screen:is(.is-near, :hover, :focus-visible) .screen-glass::after {
+  display: none;
+}
+
+.screen-name {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 7px 12px 9px;
+  color: #fff;
+  background: var(--ink);
+  text-align: left;
+  line-height: 0.95;
+}
+
+.screen-name small {
+  display: block;
+  color: #c8bdf5;
+}
+
+.screen-hint {
+  position: absolute;
+  bottom: calc(100% + 24px);
+  left: 50%;
+  padding: 6px 20px 9px;
+  color: var(--ink);
+  background: var(--yellow);
+  font-size: 34px;
+  line-height: 1;
+  opacity: 0;
+  translate: -50% 0;
+}
+
+.screen:is(.is-near, :hover, :focus-visible) .screen-hint {
+  opacity: 1;
+  animation: bob 0.7s steps(2) infinite;
+}
+
+.screen.is-seen::after {
+  content: "Seen";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 1px 10px 3px;
+  color: var(--ink);
+  background: var(--mint);
+}
+
+/* COINS AND HERO */
+.coin,
+.coin-icon {
+  background: var(--yellow);
+  box-shadow:
+    inset -6px 0 0 #dda32c,
+    0 0 0 5px var(--ink);
+}
+
+.coin {
+  position: absolute;
+  width: 28px;
+  height: 36px;
+  margin: -18px 0 0 -14px;
+  animation: spin 0.9s steps(4) infinite;
+}
+
+@keyframes spin {
+  50% {
+    transform: scaleX(0.2);
+  }
+}
+
+.coin.is-taken {
+  animation: take 0.4s steps(6) forwards;
+}
+
+@keyframes take {
+  to {
+    opacity: 0;
+    transform: translateY(-110px);
+  }
+}
+
+.hero.is-walking {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* THE END */
+.ending {
+  position: absolute;
+  bottom: 330px;
+  left: 210px;
+  width: 760px;
+}
+
+.ending h2 {
+  color: var(--yellow);
+  font-size: 132px;
+}
+
+.ending p {
+  margin: 14px 0 26px;
+  font-size: 34px;
+}
+
+.ending ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 14px;
+}
+
+/* ON TOP OF THE GAME */
+.hud {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 58px;
+  padding: 0 clamp(12px, 2vw, 28px);
+  background: var(--ink);
+}
+
+.hud-logo {
+  color: var(--yellow);
+  font-size: 38px;
+}
+
+.hud nav {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hud nav button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 12px 2px;
+  color: #c8bdf5;
+}
+
+.hud nav button:not(.is-here):hover {
+  color: #fff;
+}
+
+.hud nav .is-here {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.hud button:focus-visible {
+  outline-offset: -4px;
+}
+
+.hud-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.coin-icon {
+  width: 13px;
+  height: 19px;
+  box-shadow: inset -4px 0 0 #dda32c;
+}
+
+.hud > button:last-child {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.help {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 24px 13px;
+  color: var(--ink);
+  background: var(--yellow);
+  font-size: 30px;
+  text-align: center;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.pad,
+.for-touch {
+  display: none;
+}
+
+@media (hover: none), (max-width: 700px) {
+  .for-mouse {
+    display: none;
+  }
+
+  .for-touch {
+    display: inline;
+  }
+
+  .help {
+    bottom: 112px;
+    font-size: 25px;
+  }
+
+  .pad {
+    position: absolute;
+    right: 14px;
+    bottom: 18px;
+    left: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .pad button {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    color: #fff;
+    background: var(--ink);
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.55);
+    touch-action: none;
+  }
+
+  .pad button:nth-child(3) {
+    margin-left: auto;
+    color: var(--ink);
+    background: #ff7396;
+  }
+
+  .pad button:active {
+    background: #6a48dc;
+  }
+
+  .pad button:disabled {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 700px) {
+  .hud {
+    gap: 12px;
+  }
+
+  .hud-count:last-of-type {
+    display: none;
+  }
+}
+
+/* Upright screens show about 400 units of the level at a time */
+@media (orientation: portrait) and (max-width: 700px) {
+  .board {
+    left: 48px;
+    width: 336px;
+  }
+
+  .board h2 {
+    font-size: 62px;
+  }
+
+  .board p {
+    font-size: 27px;
+  }
+
+  .step {
+    width: 344px;
+  }
+
+  .ending {
+    bottom: 312px;
+    left: 40px;
+    width: 340px;
+  }
+
+  .ending h2 {
+    font-size: 74px;
+  }
+
+  .ending p {
+    margin: 12px 0 20px;
+    font-size: 27px;
+  }
+
+  .ending .key {
+    padding: 10px 20px 12px;
+    font-size: 29px;
+  }
+}
